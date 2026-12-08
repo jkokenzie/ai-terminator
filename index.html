@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Terminator</title>
+<meta name="claude:search" content="An offline tool that inspects text and files for marks left by AI tools, all on one screen with toggle switches for each kind of check. Paste writing to reveal hidden characters, chatbot leftovers, look alike letters and AI style signals, highlighted in place. Drop images, video, audio, PDFs or Word files to read Content Credentials, IPTC and EXIF metadata and AI generator tags. Works like a forensic highlighter or AI content checker.">
+<meta name="theme-color" content="#0b151e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/jpeg;base64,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">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, a forensic checker; plain, exact, honest about limits
+   IDEA an examiner's highlighter on a marked up page: hidden marks glow yellow
+   PICTURE the pasted text itself, redrawn with every hidden mark revealed as a chip
+   COLOUR white, ink #101418, highlighter yellow #ffd84a behind the key figure, red for hard evidence, slate for soft
+   TYPE Manrope 800 for titles and figures, Manrope for text
+   LAYOUT laptop: input and marked page left, verdict and findings right; phone: input, verdict, marked page, findings */
+:root{color-scheme:light dark;--on:light-dark(#101418,#ffd84a);--onk:light-dark(#ffd84a,#101418);--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef0f2);--sub:light-dark(#5b6672,#9aa4ae);--line:light-dark(#dfe3e8,#2a3038);--panel:light-dark(#f6f7f9,#171c22);--hl:#ffd84a;--hlink:#101418;--red:light-dark(#c8102e,#ff6b7d);--redbg:light-dark(#fde7ea,#3a1820);--amb:light-dark(#8a5a00,#ffc96b);--ambbg:light-dark(#fff4d6,#332a12);--soft:light-dark(#3d5a80,#9bb8e0);--softbg:light-dark(#e8eef7,#1b2635);--ok:light-dark(#0a7a4b,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid var(--line);padding-top:22px;padding-bottom:20px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.lede{margin:6px 0 0;color:var(--sub);max-width:60ch}
+.tabs{display:flex;gap:4px;margin-top:18px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:none;color:var(--sub);font:600 16px/1 Manrope,system-ui,sans-serif;padding:14px 16px 12px;border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--hl)}
+.tab:focus-visible,button:focus-visible,textarea:focus-visible,.drop:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.btn{appearance:none;font:600 15px/1 Manrope,system-ui,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--sub)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+main{padding-top:24px;padding-bottom:48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:12px}.grid>div:first-child{display:contents}.grid>div:first-child>*{order:1}.verdict{order:2}.grid>div:first-child>.page,.grid>div:first-child>.legend,.grid>div:first-child>.issues{order:3}.grid .page{margin-top:6px}}
+label.l{display:block;font-weight:700;margin:0 0 6px}
+textarea{width:100%;min-height:170px;resize:vertical;font:16px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.note{font-size:13px;color:var(--sub);margin:6px 0 0}
+.page{margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;max-height:560px;overflow:auto}
+.page:empty::before{content:"Your text appears here with every mark highlighted.";color:var(--sub)}
+.chip{display:inline-block;font:700 11px/1.2 Manrope,system-ui,sans-serif;padding:2px 5px;margin:0 1px;border-radius:4px;vertical-align:1px;white-space:nowrap;cursor:help}
+.c-hid{background:var(--red);color:#fff}
+.c-spc{background:var(--hl);color:var(--hlink)}
+mark{color:inherit;border-radius:3px;padding:0 1px;cursor:help}
+mark.art{background:var(--redbg);box-shadow:inset 0 -2px 0 var(--red)}
+mark.gly{background:var(--hl);color:var(--hlink);box-shadow:inset 0 -2px 0 var(--red)}
+mark.phr{background:var(--softbg);box-shadow:inset 0 -2px 0 var(--soft)}
+mark.med{background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amb)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px}
+.verdict h2{font-size:24px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:14px 0 6px}
+.fig1{border-radius:10px;padding:12px 14px;background:var(--panel)}
+.fig1.key{background:var(--hl);color:var(--hlink)}
+.fig1 b{display:block;font-size:clamp(34px,5vw,46px);line-height:1;font-weight:800;letter-spacing:-.02em}
+.fig1 span{font-size:13px;font-weight:600}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--soft);border-radius:5px;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:4px 14px;font-size:13px;color:var(--sub);margin-top:10px}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+h3{font-size:17px;margin:20px 0 8px}
+ul.finds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.finds li{border-left:4px solid var(--line);padding:6px 0 6px 12px}
+ul.finds li.strong{border-left-color:var(--red)}
+ul.finds li.medium{border-left-color:var(--amb)}
+ul.finds li.soft{border-left-color:var(--soft)}
+ul.finds li.ok{border-left-color:var(--ok)}
+ul.finds .t{font-weight:700}
+.sev{font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;white-space:nowrap}
+.sev.strong{background:var(--redbg);color:var(--red)}
+.sev.medium{background:var(--ambbg);color:var(--amb)}
+.sev.soft{background:var(--softbg);color:var(--soft)}
+ul.finds .d{font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+code{font-size:13px;background:var(--panel);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.caveat{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:34px 20px;text-align:center;background:var(--panel);cursor:pointer}
+.drop.over{border-color:var(--hl);background:var(--ambbg)}
+.drop b{display:block;font-size:22px;margin-bottom:4px}
+.cards{display:grid;gap:18px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}
+@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}}
+.thumb{width:100%;aspect-ratio:1;border-radius:8px;background:var(--panel);display:grid;place-items:center;overflow:hidden;font-weight:800;color:var(--sub);font-size:20px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card h2{font-size:20px;margin:0;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--sub)}
+.pill{display:inline-block;font-weight:800;font-size:14px;padding:4px 10px;border-radius:6px;margin:8px 0}
+.pill.strong{background:var(--red);color:#fff}
+.pill.medium{background:var(--hl);color:var(--hlink)}
+.pill.none{background:var(--panel);color:var(--ink)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:6px 8px}
+td:first-child{white-space:nowrap;font-weight:700}
+td{overflow-wrap:anywhere}
+.about{max-width:900px}
+.about h2{font-size:26px;margin:28px 0 8px;letter-spacing:-.01em}
+.about p,.about li{max-width:70ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+.toggles{border:1px solid var(--line);border-radius:12px;padding:12px 16px 8px;margin-bottom:22px}
+.tg-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.tg-head h2{font-size:18px;margin:0}
+.tg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 18px;margin-top:4px}
+.swr{display:flex;gap:12px;align-items:center;min-height:56px;cursor:pointer;position:relative}
+.swr input{position:absolute;opacity:0;width:1px;height:1px}
+.knob{flex:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
+.knob::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.swr input:checked+.knob{background:var(--on)}
+.swr input:checked+.knob::after{transform:translateX(18px);background:var(--onk)}
+.swr input:focus-visible+.knob{outline:3px solid var(--hl);outline-offset:2px}
+.swr b{display:block;font-size:15px;line-height:1.25}
+.swr small{display:block;font-size:13px;color:var(--sub);line-height:1.3}
+@media(prefers-reduced-motion:reduce){.knob,.knob::after{transition:none}}
+.btn.sm{min-height:38px;font-size:14px}
+.input.over{outline:3px dashed var(--hl);outline-offset:6px;border-radius:10px}
+body.dragging .input{outline:3px dashed var(--hl);outline-offset:6px;border-radius:10px}
+.fhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.fhead h2{font-size:24px;margin:0}
+.howto{margin-top:36px;border-top:1px solid var(--line);padding-top:12px}
+.howto>summary{font-size:18px}
+.off{font-size:13px;color:var(--sub);margin-top:8px}
+.src{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
+
+.issues ol{list-style:none;padding:0;margin:0;display:grid;gap:6px;max-height:460px;overflow:auto}
+.iss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:start;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}
+.iss:hover{border-color:var(--sub)}
+.iss .num{grid-row:span 2;min-width:26px;height:26px;padding:0 6px;border-radius:13px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.num.c-hid{background:var(--red);color:#fff}.num.c-spc,.num.c-gly{background:var(--hl);color:var(--hlink)}.num.c-art{background:var(--redbg);color:var(--red)}.num.c-med{background:var(--ambbg);color:var(--amb)}.num.c-phr{background:var(--softbg);color:var(--soft)}
+.iss .why{font-weight:700;font-size:14px;line-height:1.3}
+.iss .ctx{font-size:13px;color:var(--sub);overflow-wrap:anywhere;line-height:1.6}
+.iss .ctx mark,.iss .ctx .chip{color:var(--ink)}
+sup.n{font-size:10px;font-weight:800;color:var(--sub);margin-left:1px;vertical-align:4px;line-height:0}
+.page [data-n]{cursor:pointer}
+.flash{outline:3px solid var(--red);outline-offset:2px;border-radius:3px}
+#tip{position:absolute;z-index:20;max-width:280px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:13px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#tip b{display:block;font-size:14px}
+.minor{gap:4px 16px;margin-top:6px}
+.lnk{appearance:none;border:0;background:none;color:var(--sub);font:600 14px/1 Manrope,system-ui,sans-serif;padding:10px 0;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--ink)}
+.status{margin-top:12px;border-radius:10px;padding:12px 14px;font-weight:700;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line)}
+.status.done{background:light-dark(#e6f6ee,#12301f);border-color:var(--ok);color:var(--ink)}
+.status.busy::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ink);animation:spin .8s linear infinite;flex:none}
+.status.done::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.status.busy::before{animation:none}}
+.status a{color:inherit;margin-left:auto;font-weight:600}
+ul.finds details{margin:0}
+ul.finds summary{min-height:28px;list-style-position:inside;cursor:pointer}
+.card .top2{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.card .pill{margin:0}
+
+/* ---- Visual refresh ---- */
+:root{--bg:light-dark(#ffffff,#0c0f14);--panel:light-dark(#f4f6f8,#151a21);--panel2:light-dark(#ffffff,#1b212a);--line:light-dark(#e3e7ec,#252d38);--ink:light-dark(#0f1419,#eef1f5);--sub:light-dark(#5d6874,#8e99a6);--ok:light-dark(#0f8a55,#3ddc97);--red:light-dark(#d4213d,#ff5c74);--redbg:light-dark(#fde8ec,#3a1520);--r:18px}
+body{font-size:16px;-webkit-font-smoothing:antialiased}
+header{border:0;padding-top:18px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;flex:none;border-radius:13px;background:#101418;display:grid;place-items:center;box-shadow:inset 0 0 0 1px light-dark(transparent,#2b3340)}
+.logo svg{width:28px;height:28px}
+h1{font-size:clamp(26px,4vw,34px)}
+.lede{margin-top:2px;font-size:15px}
+main{padding-top:14px}
+.toggles{border:0;background:transparent;padding:0;margin-bottom:18px}
+.tg-head h2{font-size:15px;font-weight:700;color:var(--sub)}
+.tg-head .btn.sm{min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;background:transparent}
+.tg-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.swr{min-height:42px;padding:0 14px 0 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);gap:8px;color:var(--sub);transition:background .15s,border-color .15s,color .15s;user-select:none}
+.swr .knob{display:none}
+.swr b{font-size:14px;font-weight:700}
+.swr .ico{width:18px;height:18px;flex:none}
+.swr .ck{width:16px;height:16px;flex:none;display:none}
+.swr:has(input:checked){background:light-dark(#fff4c4,#2e2a14);border-color:light-dark(#e3b800,#8a7520);color:var(--ink)}
+.swr:has(input:checked) .ck{display:block;color:light-dark(#9a7a00,#ffd84a)}
+.swr:has(input:checked) .ico{color:light-dark(#9a7a00,#ffd84a)}
+.swr:has(input:focus-visible){outline:3px solid var(--hl);outline-offset:2px}
+.grid{gap:20px}
+.input{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 12px;transition:border-color .2s,background .2s}
+body.dragging .input{outline:none;border:2px dashed var(--hl);background:light-dark(#fffbea,#1f1d12)}
+label.l{font-size:15px;color:var(--sub);font-weight:700}
+textarea{border:0;background:transparent;padding:6px 2px;min-height:150px;font-size:17px;line-height:1.55}
+textarea:focus-visible{outline:none}
+.input:focus-within{border-color:light-dark(#c9ced5,#3a4452)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;background:var(--panel2);border-color:var(--line);font-weight:700}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.pri{background:var(--hl);color:#101418;border-color:var(--hl)}
+.btn.pri:hover{filter:brightness(1.05)}
+.input .row:first-of-type{padding-top:10px;border-top:1px solid var(--line);margin-top:6px!important}
+.lnk{text-decoration:none;font-weight:600}
+.lnk:hover{text-decoration:underline}
+.status{border-radius:14px}
+.panel{border-radius:var(--r);background:var(--panel);border-color:var(--line);padding:20px}
+.verdict{position:relative;overflow:hidden}
+.verdict::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--line)}
+.verdict[data-state=bad]::before{background:var(--red)}
+.verdict[data-state=warn]::before{background:var(--hl)}
+.verdict[data-state=ok]::before{background:var(--ok)}
+.verdict h2{font-size:26px;display:flex;align-items:center;gap:10px}
+.verdict h2 .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--sub)}
+.verdict[data-state=bad] h2 .dot{background:var(--red);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 22%,transparent)}
+.verdict[data-state=warn] h2 .dot{background:var(--hl);box-shadow:0 0 0 5px color-mix(in srgb,var(--hl) 25%,transparent)}
+.verdict[data-state=ok] h2 .dot{background:var(--ok);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 22%,transparent)}
+.fig1{border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.fig1.key{border-color:var(--hl)}
+.verdict[data-state=ok] .fig1.key{background:var(--panel2);color:var(--ink);border-color:var(--line)}
+.meter{height:8px;background:light-dark(#e3e7ec,#252d38)}
+.meter i{background:linear-gradient(90deg,var(--ok),var(--hl) 55%,var(--red))}
+ul.finds{gap:6px;margin-top:4px}
+ul.finds li{border-left:0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;position:relative}
+ul.finds li{border-left:4px solid var(--line)}
+ul.finds li.strong{border-left-color:var(--red)}ul.finds li.medium{border-left-color:var(--amb)}ul.finds li.soft{border-left-color:var(--soft)}ul.finds li.ok{border-left-color:var(--ok)}
+ul.finds summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+ul.finds summary::-webkit-details-marker{display:none}
+ul.finds summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin-left:auto;margin-top:-4px}
+ul.finds details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.sev{margin-left:0;border-radius:999px;padding:2px 8px}
+.caveat{border-top:0;padding-top:0;margin-top:12px}
+.page{border-radius:var(--r);background:var(--panel);font-size:16.5px;line-height:1.8;padding:18px 20px}
+.legend{gap:6px 16px}
+.issues h3{font-size:17px}
+.iss{border-radius:12px;background:var(--panel);padding:10px 12px}
+.fhead{border-top:0;margin-top:28px;padding-top:0}
+.fhead h2{font-size:20px}
+.card{border-radius:var(--r);background:var(--panel);border-color:var(--line);grid-template-columns:120px minmax(0,1fr)}
+.thumb{border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:15px}
+.card h2{font-size:18px}
+.pill{border-radius:999px;font-size:13px;padding:5px 12px}
+.pill.none{background:light-dark(#e2f5ec,#12301f);color:var(--ok)}
+.howto{border-top:0}
+.howto>summary{font-size:15px;color:var(--sub)}
+@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}.thumb{aspect-ratio:auto;height:120px}.panel{padding:16px}.verdict h2{font-size:23px}.swr{min-height:40px;padding:0 12px 0 10px}.swr b{font-size:13.5px}.btn{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){.swr{transition:none}}
+
+/* ---- Brand: The AI Terminator ---- */
+:root{--bg:light-dark(#ffffff,#0b151e);--panel:light-dark(#f3f6f9,#111f2b);--panel2:light-dark(#ffffff,#162636);--line:light-dark(#dfe5eb,#213345);--sub:light-dark(#5a6774,#8fa0b0);--brand:#e5383b;--radar:light-dark(#139a63,#3ee08f)}
+.logo-img{width:60px;height:60px;border-radius:14px;flex:none;box-shadow:0 0 0 1px light-dark(#dfe5eb,#213345),0 6px 18px rgba(0,0,0,.25);background:#0b151e}
+h1{letter-spacing:.01em;text-transform:none}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.swr:has(input:checked){background:light-dark(#e6f7ef,#10291f);border-color:light-dark(#36b37e,#2b7a58);color:var(--ink)}
+.swr:has(input:checked) .ck,.swr:has(input:checked) .ico{color:var(--radar)}
+body.dragging .input{border-color:var(--radar);background:light-dark(#effbf5,#0f2a20)}
+.fig1.key{background:var(--hl);border-color:var(--hl)}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="brand"><img class="logo-img" src="data:image/jpeg;base64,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" width="60" height="60" alt="The AI Terminator shield logo"><h1>The AI Terminator</h1></div>
+    <p class="lede">Find and remove AI marks in text and files. Nothing leaves your device.</p>
+   </div>
+   <button class="btn pri" id="install" hidden>Install app</button>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+<div class="wrap">
+
+<section id="v-main">
+ <div class="toggles" role="group" aria-labelledby="tg-h">
+  <div class="tg-head"><h2 id="tg-h">What to check</h2><div class="row"><button class="btn sm" id="b-all">All on</button><button class="btn sm" id="b-none">All off</button></div></div>
+  <div class="tg-grid" id="tg"></div>
+ </div>
+ <div class="grid">
+  <div>
+   <div class="input" id="drop">
+    <label class="l" for="txt">Paste text or add a file</label>
+    <textarea id="txt" spellcheck="false" placeholder="Paste text here, or drop a file anywhere"></textarea>
+    <div class="row" style="margin-top:10px">
+     <button class="btn pri" id="b-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.2 5.2 0 0 1-7.4-7.4l8.9-8.9a3.5 3.5 0 0 1 4.9 4.9l-8.9 8.9a1.8 1.8 0 0 1-2.5-2.5l8.2-8.2"/></svg>Add file</button>
+     <button class="btn" id="b-fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L15 9M17 3v3M15.5 4.5h3M20 8v2M19 9h2M12 4v1.5M11.25 4.75h1.5"/><path d="M13.5 7.5l3 3"/></svg>Remove AI marks</button>
+     <button class="btn" id="b-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download</button>
+     <button class="btn" id="b-undo" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
+    </div>
+    <div class="row minor"><button class="lnk" id="b-sample">Sample</button><button class="lnk" id="b-clear">Clear</button><button class="lnk" id="b-report">Copy report</button></div>
+    <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+    <input type="file" id="fin" multiple hidden>
+   </div>
+   <p class="note" id="fixnote" hidden>AI marks removed. The wording is unchanged.</p>
+   <div class="page" id="page" aria-live="polite"></div>
+   <div class="legend" id="legend">
+    <span><i class="sw" style="background:var(--red)"></i>Hidden character</span>
+    <span><i class="sw" style="background:var(--hl)"></i>Odd space or look alike letter</span>
+    <span><i class="sw" style="background:var(--redbg);box-shadow:inset 0 -2px 0 var(--red)"></i>AI tool leftover</span>
+    <span><i class="sw" style="background:var(--ambbg);box-shadow:inset 0 -2px 0 var(--amb)"></i>Chatbot phrasing</span>
+    <span><i class="sw" style="background:var(--softbg);box-shadow:inset 0 -2px 0 var(--soft)"></i>Common AI word</span>
+   </div>
+   <div class="issues" id="issues"></div>
+   <div id="tip" role="tooltip" hidden></div>
+  </div>
+  <aside class="panel verdict" id="verdict"></aside>
+ </div>
+ <div id="files"></div>
+</section>
+
+<details class="howto"><summary>How it works, its limits, and how to install</summary>
+<section id="v-about" class="about">
+ <h2>What it looks for</h2>
+ <div class="cols">
+  <div>
+   <h3>In text</h3>
+   <ul>
+    <li>Invisible characters: zero width spaces and joiners, word joiners, byte order marks, direction controls, soft hyphens and invisible math signs.</li>
+    <li>Secret messages hidden with Unicode tag characters or variation selectors, decoded and shown to you.</li>
+    <li>Unusual spaces such as the narrow no break space that some ChatGPT models produced in 2025.</li>
+    <li>Look alike letters (Cyrillic or Greek letters inside English words).</li>
+    <li>Chatbot leftovers: citation codes like <code>oaicite</code> and <code>turn0search0</code>, <code>utm_source=chatgpt.com</code> link tags, "As an AI language model", unfilled placeholders, pasted Markdown.</li>
+    <li>Style signals: common AI vocabulary, very even sentence lengths, heavy dash use, "not just X, but Y" patterns.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>In files</h3>
+   <ul>
+    <li>C2PA Content Credentials (used by OpenAI, Google, Adobe, Microsoft, Meta, TikTok and others), with the tool name and actions it records.</li>
+    <li>IPTC digital source type, the industry label for "trained algorithmic media".</li>
+    <li>EXIF and XMP fields such as Software, Creator Tool and Credit ("Made with Google AI").</li>
+    <li>Generation settings stored by Stable Diffusion, ComfyUI, NovelAI, InvokeAI, Fooocus, Midjourney and others.</li>
+    <li>China's AIGC label, and over 50 AI generator names.</li>
+    <li>Text inside Word and PowerPoint files, checked for hidden characters.</li>
+   </ul>
+  </div>
+ </div>
+ <h2>What it cannot prove</h2>
+ <p>Hidden characters and metadata are hard evidence that a tool touched the content, but both are easy to remove. Screenshots, copy and paste, and most social networks strip them. So a clean result never proves a human made something.</p>
+ <p>Invisible pixel or word level watermarks such as Google SynthID, Meta Video Seal and OpenAI's internal text watermark can only be checked with the maker's own tools. For SynthID, upload the image to the Gemini app and ask whether it was made with Google AI. To verify the signature on Content Credentials, use contentcredentials.org/verify.</p>
+ <p>Style signals are guesses. Real people write formally, use dashes and like the word "crucial." Never accuse anyone based on the style score alone.</p>
+ <h2>Install on your devices</h2>
+ <div class="cols">
+  <div>
+   <h3>Android</h3>
+   <ol>
+    <li>Open this app's web address in Chrome.</li>
+    <li>Tap the menu (three dots), then <b>Add to Home screen</b> or <b>Install app</b>.</li>
+    <li>It opens like a normal app and works offline after the first visit.</li>
+   </ol>
+  </div>
+  <div>
+   <h3>Windows, Mac or Linux</h3>
+   <ol>
+    <li>Open the web address in Chrome or Edge.</li>
+    <li>Click the install icon at the right end of the address bar, or the <b>Install app</b> button above.</li>
+    <li>It gets its own window, a Start menu or Dock icon, and runs offline.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+</details>
+
+</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex=cp=>'U+'+cp.toString(16).toUpperCase().padStart(4,'0');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);toast('Copied');return}catch(e){}
+ const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+ ta.remove();toast(ok?'Copied':'Copy blocked here, select the text by hand');
+}
+
+/* ---------- Text analysis ---------- */
+const INVIS={0x200B:['ZWSP','Zero width space'],0x200C:['ZWNJ','Zero width non joiner'],0x200D:['ZWJ','Zero width joiner'],0x2060:['WJ','Word joiner'],0xFEFF:['BOM','Zero width no break space (byte order mark)'],0x2061:['FA','Invisible function application'],0x2062:['IT','Invisible times'],0x2063:['IS','Invisible separator'],0x2064:['IP','Invisible plus'],0x180E:['MVS','Mongolian vowel separator'],0x034F:['CGJ','Combining grapheme joiner'],0x115F:['HF','Hangul filler'],0x1160:['HF','Hangul filler'],0x3164:['HF','Hangul filler'],0xFFA0:['HF','Halfwidth Hangul filler'],0x2800:['BRL','Blank braille pattern'],0x00AD:['SHY','Soft hyphen'],0x200E:['LRM','Left to right mark'],0x200F:['RLM','Right to left mark'],0x061C:['ALM','Arabic letter mark'],0x202A:['LRE','Direction embedding'],0x202B:['RLE','Direction embedding'],0x202C:['PDF','Pop direction formatting'],0x202D:['LRO','Direction override'],0x202E:['RLO','Right to left override'],0x2066:['LRI','Direction isolate'],0x2067:['RLI','Direction isolate'],0x2068:['FSI','Direction isolate'],0x2069:['PDI','Pop direction isolate']};
+const SPACES={0x00A0:['NBSP','No break space'],0x202F:['NNBSP','Narrow no break space'],0x2000:['NQSP','En quad'],0x2001:['MQSP','Em quad'],0x2002:['ENSP','En space'],0x2003:['EMSP','Em space'],0x2004:['3/EM','Three per em space'],0x2005:['4/EM','Four per em space'],0x2006:['6/EM','Six per em space'],0x2007:['FSP','Figure space'],0x2008:['PSP','Punctuation space'],0x2009:['THSP','Thin space'],0x200A:['HSP','Hair space'],0x205F:['MMSP','Medium math space'],0x3000:['IDSP','Ideographic space'],0x1680:['OGSP','Ogham space']};
+const isEmoji=cp=>(cp>=0x1F000&&cp<=0x1FAFF)||(cp>=0x2600&&cp<=0x27BF)||(cp>=0x2300&&cp<=0x23FF)||(cp>=0x2190&&cp<=0x21FF)||(cp>=0x2B00&&cp<=0x2BFF)||[0xA9,0xAE,0x203C,0x2049,0x2122,0x2139,0x3030,0x303D,0x3297,0x3299,0x20E3].includes(cp)||(cp>=0x30&&cp<=0x39)||cp===0x23||cp===0x2A;
+const isVS=cp=>(cp>=0xFE00&&cp<=0xFE0F)||(cp>=0xE0100&&cp<=0xE01EF);
+const isTag=cp=>cp>=0xE0000&&cp<=0xE007F;
+const rtlScript=cp=>(cp>=0x0590&&cp<=0x08FF)||(cp>=0xFB1D&&cp<=0xFDFF)||(cp>=0xFE70&&cp<=0xFEFF);
+const joinScript=cp=>(cp>=0x0600&&cp<=0x06FF)||(cp>=0x0900&&cp<=0x0DFF)||(cp>=0x0750&&cp<=0x077F);
+
+const ARTS=[
+ [/:?contentReference\[oaicite:\d+\](?:\{index=\d+\})?/g,'ChatGPT citation code left in text','strong'],
+ [/【\d+(?::\d+)?†[^】]{0,80}】/g,'ChatGPT file citation marker','strong'],
+ [/\b(?:cite|navlist|image_group|filecite)?(?:turn\d+(?:search|news|view|fetch|file|image|product|forecast|finance|sports)\d+)+/g,'ChatGPT search reference code','strong'],
+ [/\bentity\["[^"\n]{1,40}"/g,'ChatGPT entity markup','strong'],
+ [/[?&]utm_source=(?:chatgpt\.com|chatgpt|openai|copilot\.com|copilot|perplexity(?:\.ai)?|gemini|claude(?:\.ai)?|bard|you\.com|deepseek)\b/gi,'AI tool tracking tag in a link','strong'],
+ [/\bas an ai(?: language)? model\b/gi,'AI self disclosure','strong'],
+ [/\bi(?:'m| am) (?:just |only )?an ai(?: assistant| language model)?\b/gi,'AI self disclosure','strong'],
+ [/\b(?:my (?:knowledge|training) (?:cutoff|cut-off|data)|as of my last (?:knowledge |training )?update)\b/gi,'Model knowledge cutoff remark','strong'],
+ [/\bregenerate response\b/gi,'Chat interface button text pasted','strong'],
+ [/\[(?:insert|your|add|enter|recipient'?s?|company|name of)\s?[^\]\n]{1,40}\]/gi,'Unfilled template placeholder','medium'],
+ [/\b(?:certainly|absolutely|of course|sure)[!,.]\s*(?:here(?:'s| is| are)|i(?:'d| would) be happy)/gi,'Chatbot opener','medium'],
+ [/\bi hope this (?:helps|email finds you well|message finds you well|finds you well)\b/gi,'Chatbot pleasantry','medium'],
+ [/\b(?:let me know if you(?:'d like| would like| need| want)|feel free to (?:ask|reach out|let me know)|would you like me to)\b/gi,'Chatbot follow up offer','medium'],
+ [/\bhere(?:'s| is) (?:a|an|the|your) (?:revised|polished|refined|improved|rewritten|more concise|updated|professional) (?:version|draft|email|text)/gi,'Chatbot rewrite intro','medium'],
+ [/\bgreat question\b/gi,'Chatbot praise','medium'],
+ [/^#{1,6} \S/gm,'Markdown heading left in text','medium'],
+ [/\*\*[^*\n]{2,80}\*\*/g,'Markdown bold left in text','medium']
+];
+const PHRASES=['delve','delves','delved','delving','tapestry','testament to','multifaceted','intricate','intricacies','navigate the complexities','navigating the complexities','in today\'s fast-paced','in today\'s digital','ever-evolving','ever-changing','landscape','realm','underscore','underscores','underscored','pivotal','foster','fosters','fostering','seamless','seamlessly','robust','leverage','leveraging','embark','showcase','showcasing','vibrant','crucial','nuanced','elevate','unlock','unlocking','harness','harnessing','bustling','beacon','symphony','meticulous','meticulously','commendable','paramount','plethora','myriad','game changer','game-changer','it\'s important to note','it is important to note','it\'s worth noting','it is worth noting','moreover','furthermore','additionally','in conclusion','in summary','at its core','in the realm of','plays a crucial role','plays a vital role','plays a pivotal role','shed light','sheds light','dive into','deep dive','unwavering','resonate','resonates','profound','streamline','cutting-edge','transformative','holistic','synergy','captivating','enigmatic','labyrinth','interplay','embrace','embracing','whimsical','boasts','nestled','treasure trove','a testament','navigating','groundbreaking','empower','empowering','enhance','enhancing','comprehensive','invaluable','realm of'];
+const PHRASE_RE=new RegExp('\\b(?:'+PHRASES.map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]")).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
+const CONTRAST_RE=/\b(?:(?:it|this|that)(?:['’]s| is) not (?:just|only|merely|simply|about) [^.;!?\n]{1,70}?[,;—–]\s*(?:it(?:['’]s| is)|but)|not (?:just|only|merely) [^.;!?\n]{1,60}?,? but (?:also )?)/gi;
+const TRIAD_RE=/\b[\p{L}'’]+(?: [\p{L}'’]+)?, [\p{L}'’]+(?: [\p{L}'’]+)?,? and [\p{L}'’]+/gu;
+
+function decodeBytes(bytes){try{return new TextDecoder('utf-8').decode(new Uint8Array(bytes))}catch(e){return ''}}
+
+function analyzeText(text){
+ const R=[],F={},stats={};
+ const add=(key,sev,title,detail,ex)=>{const cat=key==='gly'?'glyph':/^(tag|vs|inv|sp|pua|ctl)/.test(key)?'hidden':/^a[A-Z]/.test(key)?'chat':'style';const f=F[key]||(F[key]={sev,title,detail,cat,count:0,ex:[]});f.count++;if(ex&&f.ex.length<3&&!f.ex.includes(ex))f.ex.push(ex)};
+ const hasRTL=/[\u0590-\u08FF]/.test(text), hasCJK=/[\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(text);
+ const cps=[];for(let i=0;i<text.length;){const cp=text.codePointAt(i),n=cp>0xFFFF?2:1;cps.push([cp,i,n]);i+=n}
+ for(let k=0;k<cps.length;k++){
+  const [cp,i,n]=cps[k],prev=k?cps[k-1][0]:0,next=k+1<cps.length?cps[k+1][0]:0;
+  if(isTag(cp)){
+   let j=k;while(j<cps.length&&isTag(cps[j][0]))j++;
+   const run=cps.slice(k,j),end=run[run.length-1][1]+run[run.length-1][2];
+   const flag=prev===0x1F3F4&&run[run.length-1][0]===0xE007F&&run.length<=8;
+   if(!flag){const msg=run.map(r=>r[0]).filter(c=>c>=0xE0020&&c<=0xE007E).map(c=>String.fromCharCode(c-0xE0000)).join('');
+    add('tag','strong','Hidden tag characters','Invisible Unicode tag characters can smuggle a secret message.',msg?'Hidden message: "'+msg.slice(0,120)+'"':run.length+' tag characters');
+    R.push({s:i,e:end,c:'hid',short:'TAG×'+run.length,label:'Hidden tag text'+(msg?': '+msg:'')});}
+   k=j-1;continue;
+  }
+  if(isVS(cp)){
+   let j=k;while(j<cps.length&&isVS(cps[j][0]))j++;
+   const run=cps.slice(k,j),end=run[run.length-1][1]+run[run.length-1][2];
+   const normal=run.length===1&&cp>=0xFE0E&&cp<=0xFE0F&&isEmoji(prev)||run.length===1&&cp<=0xFE0F&&cp>=0xFE00&&(prev>=0x4E00&&prev<=0x9FFF||prev>=0x1800&&prev<=0x18AF);
+   if(!normal){const bytes=run.map(r=>r[0]<=0xFE0F?r[0]-0xFE00:r[0]-0xE0100+16);const msg=run.length>=3?decodeBytes(bytes).replace(/[^\x20-\x7E\u00A0-\uFFFF]/g,''):'';
+    add('vs','strong','Variation selectors used to hide data','Variation selectors after ordinary letters carry no visible change; runs of them can encode hidden bytes.',msg.length>=2?'Decoded: "'+msg.slice(0,120)+'"':run.length+' selectors after '+(prev?'"'+String.fromCodePoint(prev)+'"':'start'));
+    R.push({s:i,e:end,c:'hid',short:'VS×'+run.length,label:'Variation selectors'+(msg.length>=2?': '+msg:'')});}
+   k=j-1;continue;
+  }
+  if(INVIS[cp]){
+   const [sh,nm]=INVIS[cp];let sev='strong';
+   if(cp===0x200D&&(isEmoji(prev)||isEmoji(next)||prev===0xFE0F))continue;
+   if((cp===0x200C||cp===0x200D)&&(joinScript(prev)||joinScript(next)))continue;
+   if(cp>=0x200E&&cp<=0x2069&&cp!==0x2060&&hasRTL)sev='soft';
+   if(cp===0xFEFF&&i===0)sev='soft';
+   if(cp===0x00AD||cp===0x2800)sev='medium';
+   add('inv'+sh,sev,nm,hex(cp)+' is invisible and is not typed by people on a normal keyboard.');
+   R.push({s:i,e:i+n,c:'hid',short:sh,label:nm+' '+hex(cp)});continue;
+  }
+  if(SPACES[cp]){
+   const [sh,nm]=SPACES[cp];let sev='medium',det=hex(cp)+' looks like a normal space.';
+   if(cp===0x202F){det='Some ChatGPT models (o3, o4 mini, GPT 5) were reported to output this character in place of ordinary spaces.'}
+   if(cp===0x00A0){sev='soft';det='Common when text is copied from web pages, Word or AI chat windows.'}
+   if(cp===0x3000&&hasCJK)continue;
+   add('sp'+sh,sev,nm,det);R.push({s:i,e:i+n,c:'spc',short:sh,label:nm+' '+hex(cp)});continue;
+  }
+  if(cp>=0xE000&&cp<=0xF8FF){add('pua','strong','Private use character','Characters from the private use area (ChatGPT uses some as citation markers) render as nothing or a box.',hex(cp));R.push({s:i,e:i+n,c:'hid',short:'PUA',label:'Private use '+hex(cp)});continue}
+  if(cp<0x20&&cp!==9&&cp!==10&&cp!==13){add('ctl','medium','Control character','Invisible control code '+hex(cp)+'.');R.push({s:i,e:i+n,c:'hid',short:'CTL',label:'Control '+hex(cp)});continue}
+ }
+ // look alike letters
+ for(const m of text.matchAll(/[\p{L}\p{M}]{2,}/gu)){
+  const w=m[0];if(!/\p{Script=Latin}/u.test(w))continue;
+  if(!/[\p{Script=Cyrillic}\p{Script=Greek}\uFF21-\uFF5A]/u.test(w))continue;
+  add('gly','strong','Look alike letters in words','Cyrillic, Greek or full width letters mixed into English words. Used to dodge detectors and plagiarism checks.',w);
+  let off=0;for(const ch of w){if(/[\p{Script=Cyrillic}\p{Script=Greek}\uFF21-\uFF5A]/u.test(ch))R.push({s:m.index+off,e:m.index+off+ch.length,c:'gly',label:'Look alike: '+hex(ch.codePointAt(0))});off+=ch.length}
+ }
+ for(const [re,title,sev] of ARTS){re.lastIndex=0;for(const m of text.matchAll(re)){add('a'+title,sev,title,sev==='strong'?'Text that AI chat tools produce and people almost never type.':'Typical chatbot wording; people use it too.',m[0].slice(0,60));R.push({s:m.index,e:m.index+m[0].length,c:sev==='strong'?'art':'med',label:title})}}
+ let ph=0;const phw={};for(const m of text.matchAll(PHRASE_RE)){ph++;const k=m[0].toLowerCase();phw[k]=(phw[k]||0)+1;R.push({s:m.index,e:m.index+m[0].length,c:'phr',label:'Common in AI writing'})}
+ let con=0;for(const m of text.matchAll(CONTRAST_RE)){con++;R.push({s:m.index,e:m.index+m[0].length,c:'med',cat:'style',label:'"Not just X, but Y" pattern'})}
+ // statistics
+ const words=text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[];const W=words.length;
+ const sents=(text.replace(/\n+/g,'. ').match(/[^.!?]+[.!?]+/g)||[]).map(s=>(s.match(/[\p{L}\p{N}]+/gu)||[]).length).filter(n=>n>=3);
+ const mean=sents.length?sents.reduce((a,b)=>a+b,0)/sents.length:0;
+ const sd=sents.length>1?Math.sqrt(sents.reduce((a,b)=>a+(b-mean)**2,0)/(sents.length-1)):0;
+ const cv=mean?sd/mean:0;
+ const dashes=(text.match(/—|–| - /g)||[]).length;
+ const triads=(text.match(TRIAD_RE)||[]).length;
+ const uniq=new Set(words.map(w=>w.toLowerCase())).size;
+ Object.assign(stats,{W,sents:sents.length,mean,cv,dashes,triads,ph,ttr:W?uniq/W:0});
+ const per=x=>W?x/W*1000:0;
+ let style=0;
+ style+=Math.min(40,per(ph)*3.2);
+ style+=Math.min(14,per(dashes)*1.6);
+ if(sents.length>=6){if(cv<0.3)style+=16;else if(cv<0.42)style+=8}
+ style+=Math.min(10,con*5);
+ style+=Math.min(8,per(triads)*1.5);
+ const chat=Object.values(F).filter(f=>f.sev==='medium'&&/Chatbot|Markdown|placeholder/.test(f.title)).reduce((a,f)=>a+f.count,0);
+ style+=Math.min(22,chat*8);
+ if(W<80)style*=0.6;
+ style=Math.round(Math.min(100,style));
+ if(ph>=2&&per(ph)>=6)add('phr','soft','Frequent AI vocabulary',ph+' hits ('+per(ph).toFixed(1)+' per 1,000 words). Top: '+Object.entries(phw).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>e[0]).join(', ')+'.');
+ if(sents.length>=6&&cv<0.42)add('cv','soft','Very even sentence lengths','Sentence length varies by only '+Math.round(cv*100)+'% (human writing is usually 50% or more). AI text tends to be uniform.');
+ if(per(dashes)>=8&&dashes>=3)add('dash','soft','Heavy dash use',dashes+' dashes ('+per(dashes).toFixed(1)+' per 1,000 words). Newer chatbots overuse them.');
+ if(con)add('con','soft','"Not just X, but Y" constructions',con+' found. A favourite AI rhetorical pattern.');
+ const findings=Object.values(F).sort((a,b)=>({strong:0,medium:1,soft:2}[a.sev]-{strong:0,medium:1,soft:2}[b.sev]));
+ const hidden=findings.filter(f=>f.sev==='strong').reduce((a,f)=>a+f.count,0);
+ return {ranges:R,findings,stats,style,hidden};
+}
+
+const WHY={hid:'Invisible character. People do not type these.',spc:'Unusual space. Looks normal but is a different character.',gly:'Letter from another alphabet disguised as English.',art:'Left behind by an AI tool.',med:'Typical chatbot wording.',phr:'A word AI uses far more than people do.'};
+function itemTitle(r,text){const t=text.slice(r.s,r.e);
+ if(r.c==='gly'){const cp=t.codePointAt(0);const sc=/\p{Script=Cyrillic}/u.test(t)?'Cyrillic':/\p{Script=Greek}/u.test(t)?'Greek':'full width';return 'Swapped letter: "'+t+'" is '+sc+', not English'}
+ if(r.c==='phr')return (/\s/.test(t)?'AI favorite phrase: "':'AI favorite word: "')+t+'"';
+ if(r.c==='med'&&r.cat==='style')return 'AI pattern: "Not just X, but Y"';
+ return r.label}
+function renderMarked(text,ranges){
+ const order={hid:0,spc:0,gly:1,art:2,med:3,phr:4};
+ ranges=ranges.slice().sort((a,b)=>a.s-b.s||order[a.c]-order[b.c]);
+ const shown=[];let out='',pos=0;
+ for(const r of ranges){if(r.s<pos)continue;shown.push(r);pos=r.e}
+ const nums=shown.length<=120;pos=0;
+ shown.forEach((r,n)=>{
+  out+=esc(text.slice(pos,r.s));
+  const at=' id="mk'+n+'" data-n="'+n+'" tabindex="0"';
+  if(r.c==='hid'||r.c==='spc')out+='<span class="chip c-'+r.c+'"'+at+'>'+esc(r.short)+'</span>'+(r.c==='spc'?' ':'');
+  else out+='<mark class="'+r.c+'"'+at+'>'+esc(text.slice(r.s,r.e))+'</mark>';
+  if(nums)out+='<sup class="n">'+(n+1)+'</sup>';
+  pos=r.e});
+ return {html:out+esc(text.slice(pos)),shown};
+}
+function ctxHTML(r,text){const one=x=>x.replace(/\s+/g,' ');
+ const b0=Math.max(0,r.s-28),a1=Math.min(text.length,r.e+28);
+ const item=(r.c==='hid'||r.c==='spc')?'<span class="chip c-'+r.c+'">'+esc(r.short)+'</span>':'<mark class="'+r.c+'">'+esc(one(text.slice(r.s,r.e)))+'</mark>';
+ return (b0>0?'…':'')+esc(one(text.slice(b0,r.s)))+item+esc(one(text.slice(r.e,a1)))+(a1<text.length?'…':'')}
+
+const HOMO={'а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','і':'i','ј':'j','ѕ':'s','ԁ':'d','ɡ':'g','һ':'h','ӏ':'l','А':'A','В':'B','Е':'E','К':'K','М':'M','Н':'H','О':'O','Р':'P','С':'C','Т':'T','Х':'X','У':'Y','І':'I','Ј':'J','Ѕ':'S','α':'a','ο':'o','ν':'v','ρ':'p','ι':'i','κ':'k','Α':'A','Β':'B','Ε':'E','Ζ':'Z','Η':'H','Ι':'I','Κ':'K','Μ':'M','Ν':'N','Ο':'O','Ρ':'P','Τ':'T','Υ':'Y','Χ':'X'};
+function cleanText(text,res){
+ const R=res.ranges.filter(r=>r.c==='hid'||r.c==='spc'||r.c==='gly').sort((a,b)=>b.s-a.s);
+ let t=text;
+ for(const r of R){const seg=t.slice(r.s,r.e);let rep='';
+  if(r.c==='spc')rep=' ';else if(r.c==='gly')rep=HOMO[seg]||(seg.charCodeAt(0)>=0xFF21?String.fromCharCode(seg.charCodeAt(0)-0xFEE0):seg);
+  t=t.slice(0,r.s)+rep+t.slice(r.e)}
+ return t.replace(/:?contentReference\[oaicite:\d+\](?:\{index=\d+\})?/g,'').replace(/【\d+(?::\d+)?†[^】]{0,80}】/g,'').replace(/([?&])utm_source=[^&\s)\]]+(&?)/g,(m,p,a)=>a?p:'').replace(/\*\*([^*\n]{2,80})\*\*/g,'$1').replace(/^#{1,6} /gm,'').replace(/\b(?:cite|navlist|image_group|filecite)?(?:turn\d+(?:search|news|view|fetch|file|image|product|forecast|finance|sports)\d+)+/g,'').replace(/[ \t]+\n/g,'\n').replace(/ {2,}/g,' ');
+}
+
+let lastText=null;
+const TG=[['hidden','Hidden characters','Invisible marks, secret messages, odd spaces'],['glyph','Swapped letters','Cyrillic or Greek letters posing as English'],['chat','Chatbot leftovers','Citation codes, AI disclaimers, chatbot phrases'],['style','AI writing style','Style score, AI vocabulary, sentence rhythm'],['cred','AI labels','Content Credentials (C2PA), IPTC and AIGC labels'],['meta','Metadata','EXIF, XMP, saved prompts, AI tool names, camera'],['size','Image size','Sizes AI generators use by default']];
+const TGI={"hidden": "<path d=\"M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.3A9.6 9.6 0 0 1 12 5c5 0 9 5 10 7a15 15 0 0 1-3.2 4M6.6 6.6C4.4 8 2.8 10.2 2 12c1 2 5 7 10 7a9.5 9.5 0 0 0 5.4-1.6\"/>", "glyph": "<path d=\"M4 18l4.5-12L13 18M5.7 14h5.6M16 10.5c.6-.6 1.5-1 2.5-1 1.7 0 2.5 1 2.5 2.5V18m0-3.5c-.8-.6-1.8-.8-2.8-.6-1.4.3-2.2 1.1-2.2 2.2 0 1.2 1 1.9 2.2 1.9 1.3 0 2.3-.8 2.8-1.8\"/>", "chat": "<path d=\"M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z\"/><path d=\"M9 11h.01M12.5 11h.01M16 11h.01\"/>", "style": "<path d=\"M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z\"/><path d=\"M13.5 6.5l4 4\"/>", "cred": "<path d=\"M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z\"/><path d=\"M8.5 12l2.5 2.5 4.5-4.5\"/>", "meta": "<path d=\"M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-9 9-9-9z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "size": "<path d=\"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5\"/>"};
+const TEXTCATS=['hidden','glyph','chat','style'];
+const on={};TG.forEach(t=>on[t[0]]=true);
+try{Object.assign(on,JSON.parse(localStorage.getItem('aitf-on')||'{}'))}catch(e){}
+const rcat=r=>r.cat||({hid:'hidden',spc:'hidden',gly:'glyph',art:'chat',med:'chat',phr:'style'}[r.c]);
+function filt(res){const findings=res.findings.filter(f=>on[f.cat]);return {findings,ranges:res.ranges.filter(r=>on[rcat(r)]),hidden:findings.filter(f=>f.sev==='strong').reduce((a,f)=>a+f.count,0),style:on.style?res.style:null,stats:res.stats}}
+const anyText=()=>TEXTCATS.some(c=>on[c]);
+function verdictFor(res){
+ if(!anyText())return ['Text checks are off','Turn one on above.'];
+ if(res.stats.W===0&&!res.findings.length)return ['Paste text to check',''];
+ if(res.hidden>0)return ['AI marks found','Hidden marks a person would not type.'];
+ if(res.style!==null&&res.style>=60)return ['Reads like AI','No hidden marks. The wording looks like a chatbot.'];
+ if(res.style!==null&&res.style>=35)return ['Some AI signs','No hidden marks. A few AI style patterns.'];
+ return ['No AI marks found',''];
+}
+const SEVL={strong:'Hard evidence',medium:'Likely',soft:'Hint'};
+const findLi=f=>'<li class="'+f.sev+'"><details><summary><span class="t">'+esc(f.title)+'</span>'+(f.count>1?' ×'+f.count:'')+(SEVL[f.sev]?'<span class="sev '+f.sev+'">'+SEVL[f.sev]+'</span>':'')+'</summary><div class="d">'+esc(f.detail)+(f.ex&&f.ex.length?' Found: '+f.ex.map(x=>'<code>'+esc(x)+'</code>').join(' '):'')+'</div></details></li>';
+let lastShown=[];
+let textSource='';
+function setSource(t){textSource=t}
+function renderText(){
+ const text=$('#txt').value;const has=!!text.trim();for(const id of ['#verdict','#page','#legend','#issues'])$(id).hidden=!has;const raw=analyzeText(text);const res=filt(raw);lastText={text,res,raw};
+ const mk=renderMarked(text,res.ranges);$('#page').innerHTML=text?mk.html:'';lastShown=mk.shown;
+ $('#issues').innerHTML=mk.shown.length?'<h3>What is flagged ('+mk.shown.length+')</h3><p class="note" style="margin:0 0 8px">Tap one to see it in your text.</p><ol>'+mk.shown.slice(0,400).map((r,i)=>'<li><button class="iss" data-n="'+i+'"><span class="num c-'+r.c+'">'+(i+1)+'</span><span class="why">'+esc(itemTitle(r,text))+'</span><span class="ctx">'+ctxHTML(r,text)+'</span></button></li>').join('')+'</ol>':'';
+ const [h,p]=verdictFor(res);const s=res.stats;
+ const list=res.findings.length?res.findings.map(findLi).join(''):'<li class="ok"><span class="t">Nothing found</span></li>';
+ const marksOn=on.hidden||on.glyph||on.chat;
+ const figs=(marksOn?'<div class="fig1 key"><b>'+res.hidden+'</b><span>AI marks</span></div>':'')+(on.style?'<div class="fig1"><b>'+res.style+'</b><span>AI style score</span><div class="meter"><i style="width:'+res.style+'%"></i></div></div>':'');
+ $('#verdict').dataset.state=!anyText()?'idle':res.hidden>0?'bad':(res.style!==null&&res.style>=35)?'warn':'ok';$('#verdict').innerHTML='<p class="src">'+esc(textSource||'Your text')+'</p><h2><span class="dot"></span>'+esc(h)+'</h2>'+(p?'<p class="note" style="margin:0">'+esc(p)+'</p>':'')+
+ (figs&&s.W?'<div class="figs">'+figs+'</div>':'')+
+ (anyText()&&s.W?'<ul class="finds">'+list+'</ul>':'')+
+ (s.W?'<details><summary>More numbers</summary><div class="stats"><span>Words <b>'+s.W.toLocaleString()+'</b></span><span>Sentences <b>'+s.sents+'</b></span><span>Avg sentence <b>'+s.mean.toFixed(1)+'</b></span><span>Length variation <b>'+(s.sents>1?Math.round(s.cv*100)+'%':'n/a')+'</b></span><span>AI words <b>'+s.ph+'</b></span><span>Dashes <b>'+s.dashes+'</b></span></div></details>':'')+
+ (on.style&&s.W?'<p class="caveat">The style score is a guess, not proof.</p>':'');
+}
+let deb;$('#txt').addEventListener('input',()=>{$('#tip').hidden=true;if(textSource!=='Your text')setSource('Your text');clearTimeout(deb);deb=setTimeout(renderText,200)});
+const SAMPLE=()=>{const z='​',nn=' ',tag=[...'made by ai'].map(c=>String.fromCodePoint(0xE0000+c.charCodeAt(0))).join('');
+ return 'Certainly! Here’s a polished version of your essay:\n\nIn today’s fast-paced world, social media plays a crucial role in how young people connect.'+z+' It’s not just a tool for sharing photos — it’s a vibrant tapestry of ideas, communities, and opportunities.'+nn+'Moreover, platforms foster creativity and empower users to showcase their talents.'+tag+'\n\nHowever, it is important to note that excessive use can lead to anxiety, isolation, and reduced focus. Research from the Pew Research Center shows that most teens use these apps daily.:contentReference[oaicite:0]{index=0} Parents and educators must navigate the complexities of this ever-evolving lаndscape together.\n\nIn conclusion, social media is a testament to human ingenuity. When used with balance, it can be a powerful force for good. (Source: https://www.pewresearch.org/teens?utm_source=chatgpt.com)\n\nI hope this helps! Let me know if you’d like me to make it shorter.'};
+$('#b-sample').onclick=()=>{$('#txt').value=SAMPLE();setSource('Sample text (made up example)');renderText()};
+$('#b-clear').onclick=()=>{$('#txt').value='';setSource('');renderText();$('#txt').focus()};
+function showTip(el,n){const r=lastShown[n];if(!r)return;const t=$('#tip');t.innerHTML='<b>'+(n+1)+'. '+esc(itemTitle(r,$('#txt').value))+'</b>'+esc(WHY[r.c]||'');t.hidden=false;
+ const rc=el.getBoundingClientRect(),w=Math.min(280,innerWidth-32);t.style.maxWidth=w+'px';let x=rc.left+scrollX;x=Math.max(16,Math.min(x,scrollX+innerWidth-w-16));t.style.left=x+'px';t.style.top=(rc.bottom+scrollY+8)+'px'}
+function jumpTo(n){const el=document.getElementById('mk'+n);if(!el)return;document.querySelectorAll('.flash').forEach(x=>x.classList.remove('flash'));el.classList.add('flash');
+ el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>showTip(el,n),350);setTimeout(()=>el.classList.remove('flash'),2500)}
+$('#issues').addEventListener('click',e=>{const b=e.target.closest('.iss');if(b)jumpTo(+b.dataset.n)});
+$('#page').addEventListener('click',e=>{const el=e.target.closest('[data-n]');if(el){e.stopPropagation();showTip(el,+el.dataset.n)}});
+$('#page').addEventListener('keydown',e=>{const el=e.target.closest('[data-n]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showTip(el,+el.dataset.n)}});
+document.addEventListener('click',e=>{if(!e.target.closest('#tip,[data-n],.iss'))$('#tip').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#tip').hidden=true});
+let undoText=null;
+$('#b-fix').onclick=()=>{if(!lastText||!lastText.text)return toast('Nothing to clean');undoText=lastText.text;$('#txt').value=cleanText(lastText.text,lastText.raw);$('#b-undo').hidden=false;$('#fixnote').hidden=false;renderText();toast('AI marks removed')};
+$('#b-undo').onclick=()=>{if(undoText===null)return;$('#txt').value=undoText;undoText=null;$('#b-undo').hidden=true;$('#fixnote').hidden=true;renderText()};
+$('#b-dl').onclick=()=>{if(!lastText||!lastText.text.trim())return toast('Nothing to download');saveFile('clean_text.txt',new Blob([cleanText(lastText.text,lastText.raw)],{type:'text/plain'}))};
+
+/* ---------- File analysis ---------- */
+const GENS=[
+ ['OpenAI / ChatGPT',/\b(?:OpenAI|ChatGPT|DALL[·\-. ]?E|GPT[- ]?4o|gpt-image|Sora)\b/],
+ ['Google AI',/Made with Google AI|\bGoogle AI\b|\bGemini\b|\bImagen\b|\bVeo ?\d|\bNano Banana\b|\bSynthID\b/i],
+ ['Midjourney',/\bMidjourney\b/i],
+ ['Stable Diffusion',/\bStable ?Diffusion\b|\bSDXL\b|stability\.ai|\bStable Video\b|\bDreamStudio\b|Steps: \d+, Sampler: /i],
+ ['ComfyUI',/\bComfyUI\b|"class_type"\s*:\s*"(?:KSampler|CheckpointLoader)/],
+ ['Adobe Firefly',/\bFirefly\b|Generative (?:Fill|Expand)|\bAdobe GenAI\b/i],
+ ['Microsoft',/Bing Image Creator|Microsoft Designer|\bCopilot\b|Designer\.microsoft/i],
+ ['Meta AI',/\bMeta AI\b|Imagined with AI|\bEmu\b(?= ?image)/i],
+ ['xAI Grok',/\bGrok\b|\bxAI\b|\bAurora\b(?= ?(?:image|by))/],
+ ['Flux',/\bFLUX\.?1\b|black-forest-labs|\bFlux (?:Pro|Dev|Schnell|Kontext)\b/i],
+ ['Other generators',/\b(?:Ideogram|Leonardo(?:\.ai| AI)|NovelAI|InvokeAI|Fooocus|Automatic1111|NightCafe|Craiyon|Krea(?:\.ai| AI)?|Recraft|Playground (?:AI|v\d)|Kandinsky|Seedream|Seedance|Doubao|Jimeng|Hunyuan|Qwen[- ]?Image|Kling|Hailuo|MiniMax|Runway(?:ML| Gen)?|Pika(?: Labs|\.art)|Luma AI|Dream Machine|HeyGen|Synthesia|ElevenLabs|Suno|Udio|Magic Media|Canva AI|Artbreeder|Wombo|Lensa|DeepAI|Freepik AI|Picsart AI)\b/i],
+ ['AI label',/\bAI[- ]generated\b|\bGenerated (?:by|with) AI\b|\bAIGC\b|\bai_generated\b|\bAIGenerated\b/i]
+];
+const DST={trainedAlgorithmicMedia:['strong','Created by generative AI'],compositeWithTrainedAlgorithmicMedia:['strong','Edited or combined with generative AI'],algorithmicMedia:['medium','Made by an algorithm (not necessarily AI)'],compositeSynthetic:['medium','Contains synthetic elements'],algorithmicallyEnhanced:['medium','Enhanced by an algorithm'],digitalCapture:['none','Says it was captured by a camera'],computationalCapture:['none','Phone camera with computational processing'],screenCapture:['none','Screenshot'],digitalArt:['none','Digital art made by a person']};
+const AI_SIZES=new Set(['512x512','768x768','1024x1024','1024x1792','1792x1024','1024x1536','1536x1024','1216x832','832x1216','1344x768','768x1344','1152x896','896x1152','1536x640','640x1536','1456x816','816x1456','1232x928','928x1232','1664x928','928x1664','2048x2048','1408x768','768x1408','1184x864','864x1184','1248x832','832x1248']);
+
+const u16=(b,o,le)=>le?b[o]|b[o+1]<<8:b[o]<<8|b[o+1];
+const u32=(b,o,le)=>(le?(b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24):(b[o]<<24|b[o+1]<<16|b[o+2]<<8|b[o+3]))>>>0;
+const ascii=(b,o,n)=>{let s='';for(let i=0;i<n&&o+i<b.length;i++)s+=String.fromCharCode(b[o+i]);return s};
+async function inflate(bytes,fmt){const ds=new DecompressionStream(fmt);const out=new Response(new Blob([bytes]).stream().pipeThrough(ds));return new Uint8Array(await out.arrayBuffer())}
+const utf8=b=>new TextDecoder('utf-8').decode(b);
+
+function printable(b,s,e,out){
+ let run='';for(let i=s;i<e;i++){const c=b[i];if(c>=0x20&&c<0x7F||c===9||c===10||c===13)run+=String.fromCharCode(c);else{if(run.length>=5)out.push(run);run=''}}
+ if(run.length>=5)out.push(run);
+ run='';for(let i=s;i+1<e;i+=2){const c=b[i];if(b[i+1]===0&&c>=0x20&&c<0x7F)run+=String.fromCharCode(c);else{if(run.length>=6)out.push(run);run=''}}
+ if(run.length>=6)out.push(run);
+}
+
+const EXIF_TAGS={0x010E:'Image description',0x010F:'Camera make',0x0110:'Camera model',0x0131:'Software',0x0132:'Date modified',0x013B:'Artist',0x8298:'Copyright',0x9003:'Date taken',0x9286:'User comment',0xA430:'Camera owner',0xA433:'Lens make',0xA434:'Lens model',0x9C9B:'Title',0x9C9C:'Comment',0x9C9D:'Author',0x9C9F:'Subject'};
+function parseExif(b,base,end,meta){
+ try{
+  const le=b[base]===0x49;const rd=(o)=>u32(b,base+o,le);
+  const walk=(ifd,depth)=>{if(ifd<8||base+ifd+2>end||depth>2)return;const n=u16(b,base+ifd,le);
+   for(let k=0;k<n&&k<300;k++){const e=base+ifd+2+k*12;if(e+12>end)break;const tag=u16(b,e,le),type=u16(b,e+2,le),cnt=u32(b,e+4,le);
+    if(tag===0x8769){walk(rd(e-base+8),depth+1);continue}
+    if(!EXIF_TAGS[tag])continue;
+    const size=(type===3?2:type===4?4:1)*cnt;const vo=size<=4?e+8:base+u32(b,e+8,le);if(vo+size>end||size>65536)continue;
+    let v='';
+    if(tag>=0x9C9B&&tag<=0x9C9F){for(let i=0;i+1<size;i+=2){const c=u16(b,vo+i,true);if(!c)break;v+=String.fromCharCode(c)}}
+    else if(tag===0x9286){const hd=ascii(b,vo,8);if(hd.startsWith('UNICODE')){const dec=l=>{let t='';for(let i=8;i+1<size;i+=2){const c=u16(b,vo+i,l);if(c)t+=String.fromCharCode(c)}return t};const a=dec(true),c=dec(false);const sc=t=>(t.match(/[\x20-\x7E]/g)||[]).length;v=sc(a)>=sc(c)?a:c}else v=utf8(b.subarray(vo+8,vo+size))}
+    else if(type===2||type===7)v=utf8(b.subarray(vo,vo+size));else continue;
+    v=v.replace(/\0+$/,'').trim();if(v)meta.push(['EXIF '+EXIF_TAGS[tag],v]);
+   }};
+  walk(rd(4),0);
+ }catch(e){}
+}
+
+async function analyzeFile(file){
+ const buf=new Uint8Array(await file.arrayBuffer());const L=buf.length;
+ const regions=[],meta=[],textEntries=[],notes=[];let kind='File',dims=null,c2paBox=false,docText='';
+ const ext=(file.name.split('.').pop()||'').toLowerCase();
+ const sig=ascii(buf,0,12);
+ const isText=/^(txt|md|markdown|csv|json|html?|xml|rtf|srt|vtt|log)$/.test(ext)||(file.type||'').startsWith('text/');
+ try{
+ if(buf[0]===0xFF&&buf[1]===0xD8){kind='JPEG image';let p=2;
+  while(p+4<L){if(buf[p]!==0xFF){p++;continue}const m=buf[p+1];if(m===0xD8||m===0x01||m>=0xD0&&m<=0xD7||m===0xFF){p+=m===0xFF?1:2;continue}if(m===0xDA||m===0xD9)break;
+   const len=u16(buf,p+2);const s=p+4,e=Math.min(L,p+2+len);regions.push([s,e]);
+   if(m===0xE1&&ascii(buf,s,6)==='Exif\0\0')parseExif(buf,s+6,e,meta);
+   if(m===0xEB)c2paBox=true;
+   if(m===0xFE)meta.push(['JPEG comment',utf8(buf.subarray(s,e)).slice(0,4000)]);
+   if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)dims=[u16(buf,p+7),u16(buf,p+5)];
+   p+=2+len}
+ }else if(sig.startsWith('\x89PNG')){kind='PNG image';let p=8;
+  while(p+12<=L){const len=u32(buf,p),t=ascii(buf,p+4,4),d=p+8;if(d+len>L)break;
+   if(t==='IHDR')dims=[u32(buf,d),u32(buf,d+4)];
+   else if(t!=='IDAT'&&t!=='IEND'&&t!=='fdAT'){regions.push([d,d+len]);
+    if(t==='caBX')c2paBox=true;
+    if(t==='eXIf')parseExif(buf,d,d+len,meta);
+    if(t==='tEXt'){const z=buf.indexOf(0,d);if(z>0&&z<d+len)textEntries.push([ascii(buf,d,z-d),new TextDecoder('latin1').decode(buf.subarray(z+1,d+len))])}
+    if(t==='zTXt'){const z=buf.indexOf(0,d);if(z>0&&z<d+len){try{textEntries.push([ascii(buf,d,z-d),utf8(await inflate(buf.subarray(z+2,d+len),'deflate'))])}catch(e){}}}
+    if(t==='iTXt'){const z=buf.indexOf(0,d);if(z>0&&z<d+len){const key=ascii(buf,d,z-d),comp=buf[z+1];let q=z+3;q=buf.indexOf(0,q)+1;q=buf.indexOf(0,q)+1;if(q>0&&q<=d+len){let body=buf.subarray(q,d+len);try{if(comp)body=await inflate(body,'deflate')}catch(e){}textEntries.push([key,utf8(body)])}}}
+   }
+   p+=12+len}
+ }else if(sig.startsWith('RIFF')&&sig.slice(8,12)==='WEBP'){kind='WebP image';let p=12;
+  while(p+8<=L){const t=ascii(buf,p,4),len=u32(buf,p+4,true),d=p+8;
+   if(t==='VP8X')dims=[1+(buf[d+4]|buf[d+5]<<8|buf[d+6]<<16),1+(buf[d+7]|buf[d+8]<<8|buf[d+9]<<16)];
+   else if(t==='VP8 '&&!dims)dims=[u16(buf,d+6,true)&0x3FFF,u16(buf,d+8,true)&0x3FFF];
+   else if(t==='VP8L'&&!dims){const v=u32(buf,d+1,true);dims=[(v&0x3FFF)+1,(v>>14&0x3FFF)+1]}
+   if(!['VP8 ','VP8L','ALPH','ANMF'].includes(t)){regions.push([d,Math.min(L,d+len)]);if(t==='EXIF')parseExif(buf,d+(ascii(buf,d,4)==='Exif'?6:0),d+len,meta);if(t==='C2PA')c2paBox=true}
+   p=d+len+(len&1)}
+ }else if(sig.slice(4,8)==='ftyp'){const br=sig.slice(8,12);kind=/heic|heix|mif1|msf1/.test(br)?'HEIC image':/avif/.test(br)?'AVIF image':/M4A|M4B/.test(br)?'M4A audio':/qt/.test(br)?'QuickTime video':'MP4 video';
+  const walk=(s,e,depth)=>{let p=s;while(p+8<=e){let len=u32(buf,p);const t=ascii(buf,p+4,4);let h=8;if(len===1){len=u32(buf,p+8)*4294967296+u32(buf,p+12);h=16}else if(len===0)len=e-p;if(len<h)break;
+   if(t!=='mdat'&&t!=='free'&&t!=='skip'&&t!=='idat'){if(t==='uuid'){c2paBox=c2paBox||/c2pa/i.test(ascii(buf,p+h+16,64))}
+    if(['moov','trak','mdia','minf','udta','meta'].includes(t)&&depth<4)regions.push([p,Math.min(e,p+Math.min(len,24e6))]);else regions.push([p,Math.min(e,p+Math.min(len,24e6))])}
+   p+=len}};walk(0,L,0)
+ }else if(buf[0]===0x50&&buf[1]===0x4B&&buf[2]===3){kind='Office or zip document';
+  let eo=-1;for(let i=L-22;i>=Math.max(0,L-70000);i--)if(u32(buf,i,true)===0x06054b50){eo=i;break}
+  if(eo>=0){let cd=u32(buf,eo+16,true);const n=u16(buf,eo+10,true);const want=[];
+   for(let k=0;k<n&&cd+46<=L;k++){if(u32(buf,cd,true)!==0x02014b50)break;const meth=u16(buf,cd+10,true),cs=u32(buf,cd+20,true),nl=u16(buf,cd+28,true),xl=u16(buf,cd+30,true),cl=u16(buf,cd+32,true),lo=u32(buf,cd+42,true);const name=utf8(buf.subarray(cd+46,cd+46+nl));
+    if(/^(docProps\/(core|app|custom)\.xml|word\/document\.xml|ppt\/slides\/slide\d+\.xml|content\.xml|meta\.xml|xl\/sharedStrings\.xml)$/.test(name))want.push({name,meth,cs,lo});cd+=46+nl+xl+cl}
+   want.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+   if(want.some(w=>w.name.startsWith('word/')))kind='Word document';else if(want.some(w=>w.name.startsWith('ppt/')))kind='PowerPoint file';else if(want.some(w=>w.name.startsWith('xl/')))kind='Excel file';else if(want.some(w=>w.name==='content.xml'))kind='OpenDocument file';
+   for(const w of want.slice(0,120)){const nl=u16(buf,w.lo+26,true),xl=u16(buf,w.lo+28,true),ds=w.lo+30+nl+xl;let data=buf.subarray(ds,ds+w.cs);
+    try{if(w.meth===8)data=await inflate(data,'deflate-raw');const xml=utf8(data);
+     if(/docProps|meta\.xml/.test(w.name)){for(const m of xml.matchAll(/<(?:\w+:)?(Application|AppVersion|creator|lastModifiedBy|generator|Company|title|description|Template)>([^<]{1,300})</g))meta.push(['Document '+m[1],m[2]]);if(/AIGC|AI[- ]generated|Copilot|ChatGPT|Gemini/i.test(xml))textEntries.push([w.name,xml.slice(0,3000)])}
+     else{const de=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi,(m,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&amp;/g,'&');
+      const paras=xml.split(/<\/(?:w:p|a:p|text:p|text:h)>/);
+      for(const para of paras){let t;if(/<(?:w|a):t[\s>]/.test(para))t=[...para.matchAll(/<(?:w|a):t(?:\s[^>]*)?>([^<]*)<\/(?:w|a):t>/g)].map(m=>m[1]).join('');else if(/<text:/.test(para))t=para.replace(/<text:(?:s|tab)\/>/g,' ').replace(/<[^>]+>/g,'');else if(/<si>|<t[\s>]/.test(para))t=[...para.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)].map(m=>m[1]).join('\n');else continue;if(t.trim())docText+=de(t)+'\n'}
+      docText+='\n'}
+    }catch(e){}}
+  }
+ }else if(sig.startsWith('%PDF')){kind='PDF document';regions.push([0,Math.min(L,6e6)]);if(L>6e6)regions.push([L-2e6,L])}
+ else if(sig.startsWith('RIFF')&&sig.slice(8,12)==='WAVE'){kind='WAV audio';regions.push([0,Math.min(L,1e6)]);regions.push([Math.max(0,L-1e6),L])}
+ else if(sig.startsWith('ID3')||buf[0]===0xFF&&(buf[1]&0xE0)===0xE0){kind='MP3 audio';const sz=sig.startsWith('ID3')?((buf[6]&127)<<21|(buf[7]&127)<<14|(buf[8]&127)<<7|buf[9]&127)+10:0;regions.push([0,Math.min(L,Math.max(sz,4096))]);regions.push([Math.max(0,L-2048),L])}
+ else if(sig.startsWith('GIF8')){kind='GIF image';dims=[u16(buf,6,true),u16(buf,8,true)];regions.push([0,Math.min(L,2e6)])}
+ else if(isText){kind='Text file';docText=utf8(buf)}
+ else{regions.push([0,Math.min(L,4e6)]);if(L>4e6)regions.push([L-1e6,L])}
+ }catch(e){notes.push('Part of the file could not be read: '+e.message)}
+
+ const runs=[];for(const [s,e] of regions)printable(buf,s,e,runs);
+ for(const [k,v] of textEntries)runs.push(k+': '+v);
+ for(const [k,v] of meta)runs.push(k+': '+v);
+ const metaText=runs.join('\n');
+ const F=[];const addF=(sev,title,detail,cat='meta')=>F.push({sev,title,detail,cat});
+
+ // C2PA
+ const c2pa=c2paBox||/\bc2pa\b|c2pa\.(?:claim|actions|assertions|signature)|\bjumbf\b|contentauth/i.test(metaText);
+ const cbor=(key,limit=40)=>{const out=[];const kb=[...key].map(c=>c.charCodeAt(0));for(const [s,e] of regions){for(let i=s;i<e-kb.length&&out.length<limit;i++){let ok=true;for(let j=0;j<kb.length;j++)if(buf[i+j]!==kb[j]){ok=false;break}if(!ok)continue;let p=i+kb.length;const h=buf[p];let n=-1;
+   if(h>=0x60&&h<=0x77){n=h-0x60;p+=1}else if(h===0x78){n=buf[p+1];p+=2}else if(h===0x79){n=u16(buf,p+1);p+=3}else if(h>=0xA0&&h<=0xB7){const q=buf.indexOf(0x64,p);if(q>0&&q<p+24&&ascii(buf,q+1,4)==='name'){p=q+5;const h2=buf[p];if(h2>=0x60&&h2<=0x77){n=h2-0x60;p++}else if(h2===0x78){n=buf[p+1];p+=2}}}
+   if(n>0&&n<400){const v=utf8(buf.subarray(p,p+n));if(/^[\x20-\x7E\u00A0-\uFFFF]+$/.test(v)&&!out.includes(v))out.push(v)}}}return out};
+ let c2paAI=false,c2paInfo=[];
+ if(c2pa){
+  const gens=[...cbor('claim_generator'),...cbor('claim_generator_info')].filter(v=>!/^claim/.test(v));
+  const agents=cbor('softwareAgent');const acts=cbor('action').filter(v=>/^c2pa\./.test(v));
+  const issuer=(metaText.match(/(?:O=|CN=)([A-Za-z0-9 .,&'-]{3,60})/g)||[]).slice(0,4).map(s=>s.slice(s.indexOf('=')+1));
+  const srcs=[...new Set((metaText.match(/digitalsourcetype\/(\w+)/gi)||[]).map(s=>s.split('/').pop()))];
+  if(gens.length)c2paInfo.push(['C2PA claim generator',gens.join(' | ')]);
+  if(agents.length)c2paInfo.push(['C2PA software agent',agents.join(' | ')]);
+  if(acts.length)c2paInfo.push(['C2PA actions',[...new Set(acts)].join(', ')]);
+  if(issuer.length)c2paInfo.push(['C2PA certificate names',[...new Set(issuer)].join(', ')]);
+  const all=gens.concat(agents).join(' ');
+  if(srcs.some(s=>/trainedAlgorithmic/i.test(s))||GENS.slice(0,11).some(([n,re])=>re.test(all)))c2paAI=true;
+  addF(c2paAI?'strong':'medium',c2paAI?'Content Credentials say AI made or edited this':'Content Credentials (C2PA) present','A signed provenance record is embedded.'+(gens.length?' Made with: '+gens.join(', ')+'.':'')+(agents.length?' Tool: '+agents.join(', ')+'.':'')+' The signature is not verified here; check it at contentcredentials.org/verify.','cred');
+ }
+ // IPTC digital source type
+ const dsts=new Set();for(const m of metaText.matchAll(/(?:digitalsourcetype\/|DigitalSourceType[^A-Za-z]{1,6})(\w+)/gi))dsts.add(m[1]);
+ for(const d of dsts){const k=Object.keys(DST).find(x=>x.toLowerCase()===d.toLowerCase());if(!k)continue;const [sev,txt]=DST[k];
+  if(sev==='none')addF('ok','Source type: '+txt,'IPTC digital source type "'+k+'". This label can be edited, so treat it as a claim.','cred');else addF(sev,'IPTC label: '+txt,'Digital source type "'+k+'" is the industry standard AI disclosure tag.','cred')}
+ // XMP fields
+ for(const m of metaText.matchAll(/(?:xmp|pdf|photoshop|tiff|exif|Iptc4xmpExt|dc|xmpMM|stEvt|plus):(CreatorTool|Producer|Creator|Credit|softwareAgent|Software|Source|DigitalSourceType|Description|Title)\s*=\s*"([^"]{1,400})"/g))meta.push(['XMP '+m[1],m[2]]);
+ for(const m of metaText.matchAll(/<((?:xmp|pdf|photoshop|tiff|Iptc4xmpExt|dc|stEvt):(?:CreatorTool|Producer|Credit|softwareAgent|Software|Source|description|creator|DigitalSourceType))>([\s\S]{0,800}?)<\/\1>/g)){const v=m[2].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(v)meta.push(['XMP '+m[1].split(':')[1],v])}
+ for(const m of metaText.matchAll(/\/(Producer|Creator)\s*\(([^)]{1,200})\)/g))meta.push(['PDF '+m[1],m[2]]);
+ // Generator parameters
+ const te=Object.fromEntries(textEntries.map(([k,v])=>[k.toLowerCase(),v]));
+ if(te.parameters&&/Steps:|Sampler|CFG scale|Seed:/i.test(te.parameters))addF('strong','Stable Diffusion settings embedded','The image stores its prompt and generation settings (Automatic1111, Forge or similar).');
+ if(te.prompt&&/class_type|"inputs"/.test(te.prompt)||te.workflow)addF('strong','ComfyUI workflow embedded','The image stores the ComfyUI node graph used to generate it.');
+ if(te.software&&/NovelAI/i.test(te.software)||te.comment&&/"steps"\s*:/.test(te.comment))addF('strong','NovelAI generation data','Prompt and sampler settings from NovelAI are stored in the file.');
+ if(te.invokeai_metadata||te['sd-metadata']||te.dream)addF('strong','InvokeAI generation data','InvokeAI prompt metadata is stored in the file.');
+ if(te.fooocus_scheme||/Fooocus/i.test(te.parameters||''))addF('strong','Fooocus generation data','Fooocus settings are stored in the file.');
+ const uc=meta.find(m=>m[0]==='EXIF User comment');if(uc&&/Steps: \d+|Sampler:|Negative prompt:/i.test(uc[1]))addF('strong','AI generation settings in EXIF comment','The EXIF user comment holds a prompt and sampler settings.');
+ if(/Job ID:\s*[0-9a-f-]{36}/i.test(metaText))addF('strong','Midjourney job ID','A Midjourney job identifier is stored in the description.');
+ if(/"?AIGC"?\s*[:=]\s*\{?[\s\S]{0,40}Label/i.test(metaText)||/\bAIGC\b/.test(metaText))addF('strong','AIGC label (China AI content rule)','An AIGC field marks this as AI generated content under China\'s 2025 labelling rules.','cred');
+ // Generator names
+ const named=[];for(const [n,re] of GENS){const m=metaText.match(re);if(m)named.push([n,m[0]])}
+ if(named.length&&!(c2paAI&&named.every(([n])=>n.startsWith('OpenAI')||n.startsWith('Google'))))addF('strong','AI tool named in metadata',named.map(([n,m])=>n+' ("'+m+'")').join('; ')+'.');
+ else if(named.length)addF('strong','AI tool named in metadata',named.map(([n,m])=>n+' ("'+m+'")').join('; ')+'.');
+ if(named.some(([n])=>n==='Google AI')||/Google/.test(c2paInfo.map(x=>x[1]).join(' ')))notes.push('Google AI files also carry a hidden SynthID watermark. The Gemini app can check it.');
+ // Camera / weak signals
+ const cam=meta.find(m=>m[0]==='EXIF Camera make'),camM=meta.find(m=>m[0]==='EXIF Camera model');
+ if(cam||camM)addF('ok','Camera details present',[cam&&cam[1],camM&&camM[1]].filter(Boolean).join(' ')+'. Suggests a real camera, though EXIF can be copied or faked.');
+ if(dims&&AI_SIZES.has(dims[0]+'x'+dims[1]))addF('soft','Size matches a common AI output',dims[0]+' × '+dims[1]+' pixels is a default size for several image generators. A weak hint only.','size');
+ // Document text
+ let textRes=null;
+ if(docText.trim())textRes=analyzeText(docText);
+ const strong=F.filter(f=>f.sev==='strong').length,med=F.filter(f=>f.sev==='medium').length;
+ if(!strong&&!med&&!meta.length&&!c2pa&&/image|video/i.test(kind))notes.push('No metadata in this file.');
+ return {name:file.name,size:L,kind,dims,findings:F,meta:c2paInfo.concat(meta,textEntries.map(([k,v])=>['Embedded text "'+k+'"',v.slice(0,3000)])),notes,docText:docText.trim()?docText:'',textRes,file};
+}
+
+async function saveFile(name,blob){
+ try{if(window.claude&&window.claude.use){const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});toast('Saved');return}}}
+ catch(e){if(e&&e.code==='declined')return toast('Save cancelled');if(e&&e.code==='host_unavailable')return toast('Saving is not available in this app. Open it in a browser.')}
+ const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+async function stripImage(r){
+ let bmp;try{bmp=await createImageBitmap(r.file)}catch(e){return toast('This image format cannot be re-saved here')}
+ const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;c.getContext('2d').drawImage(bmp,0,0);
+ const t=/JPEG/.test(r.kind)?'image/jpeg':/WebP/.test(r.kind)?'image/webp':'image/png';const ext={'image/jpeg':'jpg','image/webp':'webp','image/png':'png'}[t];
+ const blob=await new Promise(res=>c.toBlob(res,t,0.95));if(!blob)return toast('Could not create the copy');
+ await saveFile(r.name.replace(/\.[^.]+$/,'')+'_no_metadata.'+ext,blob);
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+async function readZip(buf){
+ let eo=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-70000);i--)if(u32(buf,i,true)===0x06054b50){eo=i;break}
+ if(eo<0)throw new Error('not a zip');let cd=u32(buf,eo+16,true);const n=u16(buf,eo+10,true);const out=[];
+ for(let k=0;k<n;k++){if(u32(buf,cd,true)!==0x02014b50)break;const meth=u16(buf,cd+10,true),cs=u32(buf,cd+20,true),nl=u16(buf,cd+28,true),xl=u16(buf,cd+30,true),cl=u16(buf,cd+32,true),lo=u32(buf,cd+42,true);const name=utf8(buf.subarray(cd+46,cd+46+nl));
+  const lnl=u16(buf,lo+26,true),lxl=u16(buf,lo+28,true),ds=lo+30+lnl+lxl;let data=buf.subarray(ds,ds+cs);if(meth===8)data=await inflate(data,'deflate-raw');else if(meth!==0)throw new Error('unsupported compression');
+  out.push({name,data});cd+=46+nl+xl+cl}
+ return out;
+}
+function makeZip(entries){
+ const enc=new TextEncoder();const parts=[],central=[];let off=0;
+ for(const e of entries){const nm=enc.encode(e.name),crc=crc32(e.data),sz=e.data.length;
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+  parts.push(new Uint8Array(h.buffer),nm,e.data);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,0,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  central.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+sz}
+ const csz=central.reduce((a,b)=>a+b.length,0);const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,entries.length,true);z.setUint16(10,entries.length,true);z.setUint32(12,csz,true);z.setUint32(16,off,true);
+ return new Blob([...parts,...central,new Uint8Array(z.buffer)]);
+}
+const unx=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi,(m,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&amp;/g,'&');
+const enx=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cleanStr=t=>{if(!t)return t;const r=analyzeText(t);return r.ranges.length?cleanText(t,r):t};
+async function cleanOffice(r){
+ const buf=new Uint8Array(await r.file.arrayBuffer());const ents=await readZip(buf);let changed=0;
+ for(const e of ents){if(!/\.xml$/.test(e.name)||!/^(word\/(document|header\d*|footer\d*|footnotes|endnotes|comments)|ppt\/(slides\/slide\d+|notesSlides\/notesSlide\d+)|xl\/sharedStrings|content|docProps\/(core|app))\.xml$/.test(e.name))continue;
+  const xml=utf8(e.data);const out=xml.replace(/(<(?:w:t|a:t|t|dc:title|dc:subject|dc:description|text:p|text:span)(?:\s[^>]*)?>)([^<]*)(?=<)/g,(m,a,t)=>{const c=enx(cleanStr(unx(t)));if(c!==enx(unx(t)))changed++;return a+c});
+  if(out!==xml)e.data=new TextEncoder().encode(out)}
+ const ext=r.name.split('.').pop();
+ await saveFile(r.name.replace(/\.[^.]+$/,'')+'_clean.'+ext,makeZip(ents));
+ return changed;
+}
+async function cleanTextFile(r){const t=utf8(new Uint8Array(await r.file.arrayBuffer()));const ext=(r.name.split('.').pop()||'txt').toLowerCase();await saveFile(r.name.replace(/\.[^.]+$/,'')+'_clean.'+(/^(txt|md|csv|json|html)$/.test(ext)?ext:'txt'),new Blob([cleanStr(t)],{type:'text/plain'}))}
+async function cleanFile(r){
+ try{if(/image/.test(r.kind))await stripImage(r);else if(/Word|PowerPoint|Excel|OpenDocument/.test(r.kind))await cleanOffice(r);else if(r.kind==='Text file')await cleanTextFile(r)}
+ catch(e){toast('Could not clean this file: '+e.message)}
+}
+const canClean=r=>/(JPEG|PNG|WebP|GIF|AVIF) image|Word|PowerPoint|Excel|OpenDocument|Text file/.test(r.kind);
+
+const fileResults=[];
+function fmtSize(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
+function fileView(r){
+ const F=r.findings.filter(f=>on[f.cat]);
+ if(r.textRes&&anyText()){const t=filt(r.textRes);const [h]=verdictFor(t);F.push({cat:'text',sev:t.hidden?'strong':t.style!==null&&t.style>=60?'soft':'ok',title:'Text inside: '+h,detail:(on.hidden||on.glyph||on.chat?t.hidden+(t.hidden===1?' hidden mark':' hidden marks'):'')+(on.style?(on.hidden||on.glyph||on.chat?', ':'')+'AI style score '+t.style+' of 100':'')+' across '+t.stats.W.toLocaleString()+' words.'+(t.findings.filter(f=>f.sev==='strong').length?' '+t.findings.filter(f=>f.sev==='strong').map(f=>f.title).join(', ')+'.':'')})}
+ const strong=F.filter(f=>f.sev==='strong').length,med=F.filter(f=>f.sev==='medium').length;
+ const verdict=r.kind==='Reading…'?['none','Checking']:strong?['strong','AI marks found']:med?['medium','Possible AI marks']:['none','No AI marks found'];
+ return {F,verdict};
+}
+function cardHTML(r,i){
+ const {F,verdict}=fileView(r);const busy=r.kind==='Reading…';
+ const list=F.length?F.map(findLi).join(''):'<li><span class="t">Nothing found</span></li>';
+ const rows=(on.meta||on.cred)?r.meta.map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+esc(String(v).slice(0,3000))+'</td></tr>').join(''):'';
+ const img=/image/.test(r.kind);
+ return '<article class="card"><div class="thumb" id="th'+i+'">'+esc(r.kind.split(' ')[0])+'</div><div><div class="top2"><h2>'+esc(r.name)+'</h2><span class="pill '+verdict[0]+'">'+esc(verdict[1])+'</span></div><div class="meta">'+esc(r.kind)+' · '+fmtSize(r.size)+(r.dims?' · '+r.dims[0]+' × '+r.dims[1]+' px':'')+'</div>'+
+ (busy?'':'<div class="row" style="margin:12px 0">'+(canClean(r)?'<button class="btn pri" data-clean="'+i+'">Download clean copy</button>':'')+(r.docText?'<button class="btn" data-open="'+i+'">Show text</button>':'')+'</div>'+
+ (canClean(r)?'<p class="note" style="margin:-4px 0 10px">'+(img?'Removes all metadata. Hidden pixel watermarks like SynthID stay.':'Removes hidden characters and chatbot leftovers. Wording stays the same.')+'</p>':'<p class="note" style="margin:-4px 0 10px">Cleaning is not available for this file type.</p>'))+
+ '<ul class="finds">'+list+'</ul>'+
+ (r.notes.length?'<p class="note">'+r.notes.map(esc).join(' ')+'</p>':'')+
+ (rows?'<details><summary>Metadata ('+r.meta.length+')</summary><div class="scroll"><table>'+rows+'</table></div></details>':'')+'</div></article>';
+}
+function renderCards(){
+ $('#files').innerHTML=fileResults.length?'<div class="fhead"><h2>'+fileResults.length+(fileResults.length===1?' file checked':' files checked')+'</h2><button class="btn sm" id="b-fclear">Clear files</button></div>'+(['cred','meta','size'].some(c=>on[c])||anyText()?'':'<p class="off">All file checks are off. Turn on watermarks or metadata above.</p>')+'<div class="cards">'+fileResults.map(cardHTML).join('')+'</div>':'';
+ fileResults.forEach((r,i)=>{if(/image|GIF/i.test(r.kind)&&r.file.type.startsWith('image/')){const u=r.url||(r.url=URL.createObjectURL(r.file));const img=new Image();img.alt='';img.onload=()=>{const t=document.getElementById('th'+i);if(t){t.textContent='';t.appendChild(img)}};img.src=u}});
+}
+function setStatus(cls,html){const st=$('#status');st.hidden=false;st.className='status '+cls;st.innerHTML=html}
+async function handleFiles(list){
+ list=list.filter(f=>f&&f.size>=0);if(!list.length)return;
+ let last=null;
+ if(textSource.startsWith('Sample')){$('#txt').value='';setSource('');renderText()}
+ for(const f of list){setStatus('busy','Uploading and checking '+esc(f.name)+'…');
+  const ph={name:f.name,size:f.size,kind:'Reading…',dims:null,findings:[],meta:[],notes:[],file:f};fileResults.unshift(ph);renderCards();
+  try{last=await analyzeFile(f);fileResults[fileResults.indexOf(ph)]=last}catch(e){ph.kind='Could not read';ph.notes=['Error: '+e.message];last=ph}
+  renderCards()}
+ const v=fileView(last).verdict[1];
+ setStatus('done',(list.length>1?list.length+' files uploaded and checked.':esc(last.name)+' uploaded and checked: '+esc(v)+'.')+' <a href="#files">See results</a>');
+ if(list.length===1&&last.docText&&(!$('#txt').value.trim()||textSource.startsWith('Text from'))){$('#txt').value=last.docText;setSource('Text from '+last.name);renderText()}
+ toast(list.length>1?'Files checked':'File checked');
+}
+const fin=$('#fin');
+$('#b-add').onclick=()=>fin.click();
+fin.onchange=()=>{handleFiles([...fin.files]);fin.value=''};
+let dragN=0;
+document.addEventListener('dragenter',e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();dragN++;document.body.classList.add('dragging')}});
+document.addEventListener('dragover',e=>{if([...(e.dataTransfer?.types||[])].includes('Files'))e.preventDefault()});
+document.addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;document.body.classList.remove('dragging')}});
+document.addEventListener('drop',e=>{dragN=0;document.body.classList.remove('dragging');if(e.dataTransfer?.files?.length){e.preventDefault();handleFiles([...e.dataTransfer.files])}});
+$('#txt').addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();handleFiles(fs)}});
+$('#status').addEventListener('click',e=>{if(e.target.closest('a')){e.preventDefault();const f=document.querySelector('#files .card');if(f)f.scrollIntoView({block:'start'})}});
+$('#files').addEventListener('click',e=>{
+ if(e.target.closest('#b-fclear')){fileResults.forEach(r=>r.url&&URL.revokeObjectURL(r.url));fileResults.length=0;renderCards();return}
+ const sb=e.target.closest('[data-clean]');if(sb){cleanFile(fileResults[+sb.dataset.clean]);return}
+ const b=e.target.closest('[data-open]');if(!b)return;const r=fileResults[+b.dataset.open];$('#txt').value=r.docText;setSource('Text from '+r.name);renderText();$('#txt').scrollIntoView({block:'start'})});
+$('#b-report').onclick=()=>{
+ const parts=[];
+ if(lastText&&lastText.text&&anyText()){const r=lastText.res,[h]=verdictFor(r);parts.push('TEXT\nVerdict: '+h+((on.hidden||on.glyph||on.chat)?'\nHidden marks and leftovers: '+r.hidden:'')+(on.style?'\nAI style score: '+r.style+' of 100':'')+'\nWords: '+r.stats.W+'\nFindings:\n'+(r.findings.map(f=>'* '+f.title+(f.count>1?' (x'+f.count+')':'')+' ['+f.sev+']: '+f.detail+(f.ex.length?' Found: '+f.ex.join(' | '):'')).join('\n')||'None'))}
+ for(const r of fileResults){const {F,verdict}=fileView(r);parts.push('FILE '+r.name+' ('+r.kind+', '+fmtSize(r.size)+')\nVerdict: '+verdict[1]+'\n'+(F.map(f=>'* '+f.title+': '+f.detail).join('\n')||'None')+((on.meta||on.cred)&&r.meta.length?'\nMetadata:\n'+r.meta.slice(0,40).map(([k,v])=>'  '+k+': '+String(v).slice(0,300)).join('\n'):''))}
+ if(!parts.length)return toast('Nothing to report');
+ copy('The AI Terminator report\nChecks on: '+TG.filter(t=>on[t[0]]).map(t=>t[1]).join(', ')+'\n\n'+parts.join('\n\n')+'\n\nNote: style signals are guesses; hidden marks and metadata can be removed, so a clean result is not proof of human work.')};
+
+/* ---------- Toggles, install ---------- */
+$('#tg').innerHTML=TG.map(([k,t,d])=>'<label class="swr" title="'+d+'"><input type="checkbox" role="switch" id="tg-'+k+'" data-k="'+k+'"'+(on[k]?' checked':'')+'><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TGI[k]+'</svg><b>'+t+'</b><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></label>').join('');
+const saveOn=()=>{try{localStorage.setItem('aitf-on',JSON.stringify(on))}catch(e){}};
+const refresh=()=>{saveOn();renderText();renderCards()};
+$('#tg').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;on[k]=e.target.checked;refresh()});
+const setAll=v=>{TG.forEach(t=>{on[t[0]]=v;$('#tg-'+t[0]).checked=v});refresh()};
+$('#b-all').onclick=()=>setAll(true);$('#b-none').onclick=()=>setAll(false);
+renderText();
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').hidden=false});
+$('#install').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#install').hidden=true};
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|claudeusercontent/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
